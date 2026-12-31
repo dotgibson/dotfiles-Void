@@ -18,3 +18,8 @@ This covers the Void layer only. The version of Core it carries is in
   wallpaper. xrdp is built from pinned source, because Void has no package for it. The flag
   appears with the next Core release. The `void` workflow signs in over RDP and checks the
   bar, the wallpaper, a terminal, and locking and unlocking.
+
+### Changed
+
+- Running `./bootstrap.sh` again installs only what is missing, so `xbps` no longer prints an
+  error for every package that is already there.
