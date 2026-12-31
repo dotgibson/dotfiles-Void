@@ -7,6 +7,9 @@
 # ── shell + multiplexer ───────────────────────────────────────
 zsh
 tmux
+ncurses-term   # REQUIRED for tmux. Void installs only `ncurses-base`, which lacks tmux-256color,
+               # the TERM Core's tmux.conf sets. Without it zsh cannot move the cursor back
+               # and typed letters double (`p` shows as `ppwd`).
 
 # ── modern CLI core ───────────────────────────────────────────
 eza            # ls
