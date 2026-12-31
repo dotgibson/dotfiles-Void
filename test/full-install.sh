@@ -25,3 +25,18 @@ case "$shell" in
 */zsh) echo "zsh is the login shell" ;;
 *) echo "FAIL: zsh is not the login shell: $shell" >&2; exit 1 ;;
 esac
+
+# The desktop, once the vendored Core has runit's part of it (bootstrap.sh says when).
+if su -l tester -c 'cd ~/dotfiles-Void && ./bootstrap.sh --help' | grep -- '^  --desktop' >/dev/null; then
+  # Its services need runit. Nothing boots in a container, so start what Void starts at the end
+  # of a boot, without the console logins and device events a container does not have.
+  rm -f /etc/runit/runsvdir/default/agetty-* /etc/runit/runsvdir/default/udevd
+  /etc/runit/2 >/tmp/runit.log 2>&1 &
+  su -l tester -c 'cd ~/dotfiles-Void && test/check-packages.sh install/desktop-packages.txt && ./bootstrap.sh --desktop && ./bootstrap.sh --desktop' || {
+    echo '--- the services said:'; cat /tmp/runit.log
+    exit 1
+  }
+  sh test/desktop.sh "$(pwd)/desktop-pictures"
+else
+  echo "no desktop yet: this Core does not have runit's part"
+fi

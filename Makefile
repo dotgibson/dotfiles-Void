@@ -127,8 +127,9 @@ check: lint ## lint + a hermetic links run against a throwaway HOME (test/check-
 dry-run: ## Preview every link bootstrap would create; change nothing
 	@./bootstrap.sh --dry-run
 
-packages-check: ## Resolve every name in install/packages.txt (needs Void; elsewhere only the duplicate check runs)
+packages-check: ## Resolve every name in the two package lists (needs Void; elsewhere only the duplicate check runs)
 	@./test/check-packages.sh
+	@./test/check-packages.sh install/desktop-packages.txt
 
 core-verify: ## Verify the vendored core/ is pristine vs core.lock (needs CORE_REPO)
 	@[ -x "$(CORE_REPO)/scripts/core-integrity.sh" ] || { echo "need a dotfiles-core checkout at CORE_REPO=$(CORE_REPO)"; exit 1; }
@@ -137,3 +138,4 @@ core-verify: ## Verify the vendored core/ is pristine vs core.lock (needs CORE_R
 test: ## Run this repo's own suite (test/)
 	@./test/check-links.sh
 	@./test/check-packages.sh
+	@./test/check-packages.sh install/desktop-packages.txt

@@ -107,6 +107,26 @@ _void_packages() {
   }
 }
 
+# _void_install <name>… — install what is missing. xbps reports a package that is already there
+# as an error, and installs nothing at all when one name is unknown: hence the check first, and
+# the retry one by one, which records what is missing.
+_void_install() {
+  local p
+  local -a want=()
+  for p in "$@"; do
+    xbps-query "$p" >/dev/null 2>&1 || want+=("$p")
+  done
+  if ((${#want[@]} == 0)) || blib_priv xbps-install -y "${want[@]}"; then
+    blib_ok "packages installed ($# requested, ${#want[@]} new)"
+    return 0
+  fi
+  blib_say "bulk install hit a snag — retrying package by package"
+  for p in "${want[@]}"; do
+    blib_priv xbps-install -y "$p" ||
+      blib_note_fail "package '$p' — did not install; it may be renamed or dropped: xbps-query -Rs $p"
+  done
+}
+
 # What Void does not package. Each is a pinned, SHA-256-checked download into ~/.local/bin,
 # and one already on PATH is left alone. Nothing upgrades them but a new pin.
 _void_downloads() {
@@ -158,22 +178,29 @@ bootstrap_provision() {
   blib_priv xbps-install -yu
 
   blib_say "packages (${#PKGS[@]} from install/packages.txt)"
-  # xbps installs nothing at all when one name is unknown, so retry one by one on failure
-  # and record what is missing.
-  if blib_priv xbps-install -y "${PKGS[@]}"; then
-    blib_ok "packages installed (${#PKGS[@]} requested)"
-  else
-    blib_say "bulk install hit a snag — retrying package by package"
-    local p
-    for p in "${PKGS[@]}"; do
-      blib_priv xbps-install -y "$p" ||
-        blib_note_fail "package '$p' — did not install; it may be renamed or dropped: xbps-query -Rs $p"
-    done
-  fi
+  _void_install "${PKGS[@]}"
 
   _void_downloads
   _void_cron_service
 }
+
+# ── the desktop (opt-in: ./bootstrap.sh --desktop) ────────────────────────────
+# Declaring this is what turns Core's --desktop on: the packages here, then Core installs the
+# fonts, enables the services and links the configs. Only on a Core whose desktop knows runit;
+# on an older one the flag stays unknown instead of leaving half a desktop.
+if grep -q runit "$DOTFILES/core/lib/desktop-lib.sh" 2>/dev/null; then
+  # shellcheck disable=SC2329
+  bootstrap_desktop() {
+    local -a pkgs=()
+    blib_read_pkgs_into pkgs "$DOTFILES/install/desktop-packages.txt" || {
+      blib_note_fail "desktop: install/desktop-packages.txt is not readable — no desktop packages installed"
+      return 0
+    }
+    blib_say "desktop packages (${#pkgs[@]} from install/desktop-packages.txt)"
+    _void_install "${pkgs[@]}"
+    blib_build_xrdp
+  }
+fi
 
 # ── this repo's own links ─────────────────────────────────────────────────────
 # shellcheck disable=SC2329

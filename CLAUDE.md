@@ -9,8 +9,9 @@ This file says only what is true of this repo.
 
 ## What this repo is
 
-The **OS-native layer for Void Linux**, community tier, terminal only. glibc edition only, on
-x86_64 and aarch64; `bootstrap_guard` refuses musl. Packages come from `xbps`.
+The **OS-native layer for Void Linux**, community tier. The i3 desktop is opt-in
+(`--desktop`). glibc edition only, on x86_64 and aarch64; `bootstrap_guard` refuses musl.
+Packages come from `xbps`.
 
 ## The rules that bite
 
@@ -27,7 +28,8 @@ x86_64 and aarch64; `bootstrap_guard` refuses musl. Packages come from `xbps`.
 
 ## Where things are
 
-- `bootstrap.sh`, `install/packages.txt`, `os/`, `zsh/`: as in every OS repo
+- `bootstrap.sh`, `install/packages.txt`, `install/desktop-packages.txt`, `os/`, `zsh/`: as in every OS repo
 - `install/tool-assets.tsv`: pinned downloads for what Void lacks
-- `test/`: `check-links.sh`, `check-packages.sh`, and `full-install*.sh` (throwaway systems only)
+- `test/`: `check-links.sh`, `check-packages.sh`, and `full-install*.sh` and
+  `desktop.sh` (throwaway systems only)
 - `core/`: vendored Core (read-only here)
