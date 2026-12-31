@@ -1,0 +1,77 @@
+# install/packages.txt — Void Linux package names for the modern terminal stack.
+# One per line; # comments ok. Read by bootstrap.sh and test/check-packages.sh.
+#
+# Not packaged for Void, so bootstrap.sh downloads pinned copies: viddy and jnv (from Core's
+# list), tree-sitter, sesh and op (from install/tool-assets.tsv).
+
+# ── shell + multiplexer ───────────────────────────────────────
+zsh
+tmux
+
+# ── modern CLI core ───────────────────────────────────────────
+eza            # ls
+bat            # cat
+fd             # find
+ripgrep        # grep
+zoxide         # cd
+fzf            # fuzzy finder
+delta          # git pager / diffs
+btop           # top
+tealdeer       # tldr
+dust           # du
+procs          # ps
+sd             # sed alternative
+duf            # df
+gron           # greppable JSON
+jc             # command output -> JSON
+glow           # markdown in the terminal
+gum            # prompts and pickers for scripts
+xh             # HTTP client
+doggo          # DNS client
+yq-go          # yq (the Go one; binary: yq). NOT `yq`, the unrelated Python tool.
+jujutsu        # jj. NOT the package called `jj`, a different tool.
+difftastic     # difft
+ast-grep       # structural search
+ouch           # one command for every archive format
+lnav           # log viewer
+gping          # ping with a graph
+hyperfine      # benchmarking
+watchexec      # run a command when files change
+carapace       # completions
+git-absorb     # fold staged fixes into their commits
+shellcheck
+shfmt          # shell formatter
+
+# ── prompt / history / runtimes / file manager / git ──────────
+starship
+atuin
+yazi
+mise           # language runtimes: node, python, go, ... (core/mise/config.toml)
+uv             # per-project Python
+lazygit
+git
+openssh
+github-cli     # gh
+
+# ── editor ────────────────────────────────────────────────────
+neovim
+python3-neovim # Neovim's Python provider
+python3-pip
+base-devel     # the C compiler: Neovim builds its parsers with it
+unzip          # Mason needs it to unpack several language servers
+
+# ── clipboard ─────────────────────────────────────────────────
+wl-clipboard   # Wayland
+xclip          # X11
+
+# ── Void itself ───────────────────────────────────────────────
+cronie         # cron, for the daily maintenance job. bootstrap.sh turns the service on.
+xtools         # xlocate, xcheckrestart and other xbps helpers
+
+# ── misc ──────────────────────────────────────────────────────
+curl
+wget
+jq
+w3m            # terminal web browser
+direnv
+gawk

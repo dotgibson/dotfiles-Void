@@ -1,0 +1,7 @@
+# Read by a local `shellcheck`. The same suppressions as Core's reusable lint gate, so both
+# report alike. The two source-paths let it follow bootstrap.sh into core/lib.
+shell=bash
+external-sources=true
+source-path=SCRIPTDIR
+source-path=core/lib
+disable=SC1090,SC1091,SC2015,SC2088

@@ -1,0 +1,59 @@
+name: void
+
+# The real thing: a full bootstrap inside Void's own containers. Every other check here runs
+# on Ubuntu, where there is no xbps.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  # No path filter: these are required checks, and a required check that never starts would
+  # leave a docs-only pull request waiting forever.
+  pull_request:
+  schedule:
+    - cron: '41 9 * * 1' # Mondays: a package renamed or dropped since the last change
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: void-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    name: install (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    container: ghcr.io/void-linux/void-glibc-full:latest@sha256:7e81d4d41eb8c5e98faf52cc600f4ccebb51681562898809d8ced34ec572fd5d
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: x86_64, runner: ubuntu-latest}
+          - {arch: aarch64, runner: ubuntu-24.04-arm}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sh test/full-install.sh
+
+  musl:
+    name: refuses musl
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      IMAGE: ghcr.io/void-linux/void-musl-full:latest@sha256:871a5d17f87510069f5489ae6a81bd15a38292af9ef186a9da62148dffe70231
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Not `container:`: the runner's own Node.js does not start on musl.
+      - run: |
+          if docker run --rm -v "$PWD:/repo:ro" -w /repo "$IMAGE" ./bootstrap.sh >/tmp/out 2>&1; then
+            cat /tmp/out
+            echo "it did not refuse" >&2
+            exit 1
+          fi
+          cat /tmp/out
+          grep -q 'musl edition' /tmp/out

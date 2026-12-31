@@ -1,0 +1,6 @@
+# os/void.gitconfig → ~/.config/git/os.gitconfig, pulled in by Core's gitconfig.
+# Only what differs by OS.
+
+[credential]
+	# In memory for 24 hours. No keyring service to depend on.
+	helper = cache --timeout=86400
