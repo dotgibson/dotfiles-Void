@@ -75,7 +75,7 @@ section "cron"
 if [[ -L /etc/runit/runsvdir/default/cronie ]]; then ok "the service is on"; else bad "the cronie service is off"; fi
 # Nothing boots in a container, so run just this service, under Void's own supervisor.
 sudo mkdir -p /run/runit
-sudo runsv /etc/sv/cronie >/tmp/runsv.log 2>&1 &
+sudo sh -c 'exec runsv /etc/sv/cronie >/tmp/runsv.log 2>&1' &
 echo '* * * * * touch /tmp/cron-ran' | crontab - || bad "crontab refused a job"
 for _ in {1..75}; do [[ -e /tmp/cron-ran ]] && break; sleep 1; done
 if [[ -e /tmp/cron-ran ]]; then ok "cron runs a user's job"; else bad "cron ran nothing in 75 s: $(sudo sv status /etc/sv/cronie; cat /tmp/runsv.log)"; fi
