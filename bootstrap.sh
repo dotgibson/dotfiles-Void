@@ -107,16 +107,21 @@ _void_packages() {
   }
 }
 
-# _void_install <name>… — xbps installs nothing at all when one name is unknown, so retry one
-# by one on failure and record what is missing.
+# _void_install <name>… — install what is missing. xbps reports a package that is already there
+# as an error, and installs nothing at all when one name is unknown: hence the check first, and
+# the retry one by one, which records what is missing.
 _void_install() {
-  if blib_priv xbps-install -y "$@"; then
-    blib_ok "packages installed ($# requested)"
+  local p
+  local -a want=()
+  for p in "$@"; do
+    xbps-query "$p" >/dev/null 2>&1 || want+=("$p")
+  done
+  if ((${#want[@]} == 0)) || blib_priv xbps-install -y "${want[@]}"; then
+    blib_ok "packages installed ($# requested, ${#want[@]} new)"
     return 0
   fi
   blib_say "bulk install hit a snag — retrying package by package"
-  local p
-  for p in "$@"; do
+  for p in "${want[@]}"; do
     blib_priv xbps-install -y "$p" ||
       blib_note_fail "package '$p' — did not install; it may be renamed or dropped: xbps-query -Rs $p"
   done

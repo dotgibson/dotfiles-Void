@@ -12,6 +12,9 @@ grep -q '^ID="*void' /etc/os-release || { echo "Void only" >&2; exit 1; }
 xbps-install -Syu xbps
 xbps-install -yu
 xbps-install -y base-container-full
+# An installed Void also has the language that /etc/locale.conf names.
+sed -i 's/^#en_US.UTF-8/en_US.UTF-8/' /etc/default/libc-locales
+xbps-install -y glibc-locales
 xbps-install -Syu git
 echo '%wheel ALL=(ALL:ALL) NOPASSWD: ALL' >/etc/sudoers.d/wheel
 useradd -m -G wheel -s /bin/bash tester
@@ -19,7 +22,7 @@ useradd -m -G wheel -s /bin/bash tester
 # A copy the user owns, as a clone would be.
 cp -R "$(pwd)" /home/tester/dotfiles-Void
 chown -R tester /home/tester/dotfiles-Void
-su -l tester -c 'cd ~/dotfiles-Void && ./bootstrap.sh'
+su -l tester -c 'cd ~/dotfiles-Void && bash test/full-install-user.sh'
 shell="$(getent passwd tester | cut -d: -f7)"
 case "$shell" in
 */zsh) echo "zsh is the login shell" ;;

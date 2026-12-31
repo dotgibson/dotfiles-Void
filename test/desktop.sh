@@ -50,13 +50,11 @@ magick /tmp/desktop.png -crop 340x340+550+280 +repage /tmp/screen.png
 diff="$(magick compare -metric RMSE /tmp/screen.png /tmp/wall.png null: 2>&1 | sed 's/.*(\(.*\)).*/\1/')"
 if awk -v d="$diff" 'BEGIN { exit !(d ~ /^[0-9]/ && d + 0 < 0.05) }'; then ok "Void's logo is the wallpaper"; else bad "the desktop does not show Void's logo (difference: $diff)"; fi
 
-# The power menu asks elogind, which lets the person at the desktop do it only with polkit.
-loginctl list-sessions
+# elogind made this a real session: its own runtime directory, and leave to shut the machine
+# down. Over RDP the answer is "challenge", so the power menu asks for the password.
+if tr '\0' '\n' <"/proc/$(pgrep -u tester -x i3)/environ" | grep -qx 'XDG_RUNTIME_DIR=/run/user/.*'; then ok "the session has its runtime directory"; else bad "elogind gave the session no runtime directory"; fi
 can="$(user 'dbus-send --system --print-reply=literal --dest=org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager.CanPowerOff' 2>&1)"
-echo "from outside the session, shutting down is allowed: $can"
-user 'i3-msg exec "dbus-send --system --print-reply=literal --dest=org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager.CanPowerOff >/tmp/can 2>&1; echo \$XDG_RUNTIME_DIR >>/tmp/can"' >/dev/null
-sleep 3
-if grep -qw yes /tmp/can; then ok "the power menu may shut the machine down"; else bad "the power menu may not shut the machine down: $(cat /tmp/can)"; fi
+case "$can" in *yes* | *challenge*) ok "elogind lets the user shut down, or asks:$can" ;; *) bad "elogind says about shutting down: $can" ;; esac
 
 user 'cd ~/.config/polybar/scripts; for m in cpu memory disk battery; do ./load.sh $m; done; ./net.sh; sleep 2; ./load.sh cpu; ./net.sh' | tee /tmp/bar.txt
 if [ "$(grep -c '%{F#.*[0-9]' /tmp/bar.txt)" -ge 4 ] && grep -q '↓.*↑' /tmp/bar.txt; then ok "the bar's readouts"; else bad "the bar's readouts"; fi
@@ -65,18 +63,15 @@ user 'i3-msg exec ~/.config/i3/term' >/dev/null
 if wait_for 30 running alacritty; then ok "the terminal opens"; else bad "the terminal does not open"; fi
 sleep 8
 shot terminal
+if user 'tmux capture-pane -p -t desktop' | grep -q '??'; then bad "the prompt's symbols show as question marks"; else ok "the prompt draws its symbols"; fi
 
 # Locking must also unlock: a wrong set-up here locks people out of their own session.
 # From inside the session, as the bar does it: elogind only locks for a process of its session.
 user 'i3-msg exec "~/.config/polybar/scripts/power-menu.sh lock"' >/dev/null
-for p in $(pgrep -u tester 'i3$|zsh|tmux|alacritty|starship'); do echo "DIAG $(tr '\0' ' ' </proc/$p/cmdline) :: $(tr '\0' '\n' </proc/$p/environ | grep -E '^(LANG|LC_|TERM)' | tr '\n' ' ')"; done
-ls -l /etc/locale.conf /etc/profile.d; cat /etc/locale.conf; locale -a
-user 'tmux capture-pane -p -t desktop' | head -5 | od -c | head -20
-user 'tmux kill-session -t desktop; sleep 1; i3-msg exec ~/.config/i3/term'; sleep 8; shot terminal2
 if wait_for 15 running i3lock; then
   sleep 2
   user "xdotool type --delay 80 $password; xdotool key Return"
-  if wait_for 15 no_locker; then ok "the lock opens with the password"; else bad "the lock does not open with the password"; shot lock; fi
+  if wait_for 15 no_locker; then ok "the lock opens with the password"; else bad "the lock does not open with the password"; fi
 else
   bad "the lock item starts no locker"
 fi
