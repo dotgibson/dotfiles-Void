@@ -35,7 +35,7 @@ python = "3.14"       # many pentest tools (impacket, bloodhound-python) want a 
 ruby   = "4.0"        # evil-winrm, some Metasploit modules, web tooling
 go     = "latest"     # lots of security tooling is `go install`-able; enables gopls
 rust   = "stable"     # see distro note below
-java   = "temurin-21" # Burp Suite, BloodHound legacy — recent LTS
+java   = "temurin-25" # Burp Suite, BloodHound legacy — recent LTS
 lua    = "5.5"        # handy when hacking on the Neovim config
 # NOT the interpreter luacheck runs on, and do not "harmonize" the two. luacheck 1.2.0
 # (its last release) cannot even LOAD under 5.5 — 5.5 made some locals const, which trips
