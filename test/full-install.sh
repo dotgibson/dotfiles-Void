@@ -7,10 +7,12 @@ grep -q '^ID="*void' /etc/os-release || { echo "Void only" >&2; exit 1; }
 [ "${GITHUB_ACTIONS:-${CI:-}}" = true ] || { echo "throwaway machines only (CI is not set)" >&2; exit 1; }
 [ "$(id -u)" = 0 ] || { echo "needs root" >&2; exit 1; }
 
-# README.md's command for a new machine, then a user like the one Void's installer makes.
+# The image is smaller than an installed Void (no bash, no sudo), so fill it up to the base
+# system first. Then README.md's commands, and a user like the one Void's installer makes.
 xbps-install -Syu xbps
+xbps-install -yu
+xbps-install -y base-container-full
 xbps-install -Syu git
-command -v sudo >/dev/null || xbps-install -y sudo
 echo '%wheel ALL=(ALL:ALL) NOPASSWD: ALL' >/etc/sudoers.d/wheel
 useradd -m -G wheel -s /bin/bash tester
 

@@ -50,7 +50,8 @@ jobs:
           persist-credentials: false
       # Not `container:`: the runner's own Node.js does not start on musl.
       - run: |
-          if docker run --rm -v "$PWD:/repo:ro" -w /repo "$IMAGE" ./bootstrap.sh >/tmp/out 2>&1; then
+          if docker run --rm -v "$PWD:/repo:ro" -w /repo "$IMAGE" \
+            sh -c 'xbps-install -Syu xbps && xbps-install -Sy bash && ./bootstrap.sh' >/tmp/out 2>&1; then
             cat /tmp/out
             echo "it did not refuse" >&2
             exit 1
