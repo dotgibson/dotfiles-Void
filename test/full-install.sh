@@ -12,9 +12,6 @@ grep -q '^ID="*void' /etc/os-release || { echo "Void only" >&2; exit 1; }
 xbps-install -Syu xbps
 xbps-install -yu
 xbps-install -y base-container-full
-# An installed Void also has the language that /etc/locale.conf names.
-sed -i 's/^#en_US.UTF-8/en_US.UTF-8/' /etc/default/libc-locales
-xbps-install -y glibc-locales
 xbps-install -Syu git
 echo '%wheel ALL=(ALL:ALL) NOPASSWD: ALL' >/etc/sudoers.d/wheel
 useradd -m -G wheel -s /bin/bash tester
@@ -30,7 +27,7 @@ case "$shell" in
 esac
 
 # The desktop, once the vendored Core has runit's part of it (bootstrap.sh says when).
-if su -l tester -c 'cd ~/dotfiles-Void && ./bootstrap.sh --help' | grep -q -- '^  --desktop'; then
+if su -l tester -c 'cd ~/dotfiles-Void && ./bootstrap.sh --help' | grep -- '^  --desktop' >/dev/null; then
   # Its services need runit. Nothing boots in a container, so start what Void starts at the end
   # of a boot, without the console logins and device events a container does not have.
   rm -f /etc/runit/runsvdir/default/agetty-* /etc/runit/runsvdir/default/udevd

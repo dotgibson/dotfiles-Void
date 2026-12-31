@@ -63,7 +63,7 @@ user 'i3-msg exec ~/.config/i3/term' >/dev/null
 if wait_for 30 running alacritty; then ok "the terminal opens"; else bad "the terminal does not open"; fi
 sleep 8
 shot terminal
-if user 'tmux capture-pane -p -t desktop' | grep -q '??'; then bad "the prompt's symbols show as question marks"; else ok "the prompt draws its symbols"; fi
+if user 'tmux -u capture-pane -p -t desktop' | grep -q '??'; then bad "the prompt's symbols show as question marks"; else ok "the prompt draws its symbols"; fi
 
 # Locking must also unlock: a wrong set-up here locks people out of their own session.
 # From inside the session, as the bar does it: elogind only locks for a process of its session.
