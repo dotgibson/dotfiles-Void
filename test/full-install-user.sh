@@ -60,21 +60,6 @@ for mode in -n -y; do
   fi
 done
 
-section "PROOF: up with the pending Core change"
-curl -fsSL -o core/zsh/60-update.zsh https://raw.githubusercontent.com/dotgibson/dotfiles-core/feat/void-xbps/zsh/60-update.zsh
-mkdir -p /tmp/old/repo /tmp/old/root/usr/share/x && touch /tmp/old/root/usr/share/x/y
-(cd /tmp/old/repo && xbps-create -A noarch -n tree-0.1_1 -s "old tree" /tmp/old/root && xbps-rindex -a ./*.xbps)
-sudo xbps-install -y -i -R /tmp/old/repo tree
-xbps-query -p pkgver tree
-xbps-install -Mnu
-rc2=0
-zsh -ic 'up -n' </dev/null; echo "up -n exit $?"
-zsh -ic 'up -i' </dev/null; echo "up -i exit $?"
-zsh -ic 'up -y' </dev/null; echo "up -y exit $?"
-xbps-query -p pkgver tree
-zsh -ic 'up -y' </dev/null; echo "up -y again exit $?"
-zsh -ic 'core-doctor' </dev/null | grep -i 'package manager'
-
 section "tmux"
 check "tmux starts with the configuration" tmux new-session -d -s t
 tmux show-messages | tail -n 5
