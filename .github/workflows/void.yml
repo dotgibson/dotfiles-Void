@@ -25,7 +25,9 @@ jobs:
     name: install (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
-    container: ghcr.io/void-linux/void-glibc-full:latest@sha256:7e81d4d41eb8c5e98faf52cc600f4ccebb51681562898809d8ced34ec572fd5d
+    container:
+      image: ghcr.io/void-linux/void-glibc-full:latest@sha256:7e81d4d41eb8c5e98faf52cc600f4ccebb51681562898809d8ced34ec572fd5d
+      options: --privileged # elogind, for the desktop's sign-in, mounts its own cgroup
     strategy:
       fail-fast: false
       matrix:
@@ -37,6 +39,13 @@ jobs:
         with:
           persist-credentials: false
       - run: sh test/full-install.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: desktop-${{ matrix.arch }}
+          path: desktop-pictures/
+          if-no-files-found: ignore
+          retention-days: 14
 
   musl:
     name: refuses musl

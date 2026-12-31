@@ -10,6 +10,11 @@ This covers the Void layer only. The version of Core it carries is in
 
 ### Added
 
-- **The Void Linux layer, terminal only.** `./bootstrap.sh` updates the system, installs the
+- **The Void Linux layer.** `./bootstrap.sh` updates the system, installs the
   tools from `xbps`, links the shared configuration, turns on cron and makes zsh the login
   shell. For the glibc edition on x86_64 and aarch64; it refuses the musl edition.
+- **The desktop** (`./bootstrap.sh --desktop`, `install/desktop-packages.txt`): i3, the
+  three-island bar and a translucent terminal, reached over RDP, with Void's logo as the
+  wallpaper. xrdp is built from pinned source, because Void has no package for it. The flag
+  appears with the next Core release. The `void` workflow signs in over RDP and checks the
+  bar, the wallpaper, a terminal, and locking and unlocking.

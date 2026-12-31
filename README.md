@@ -21,7 +21,7 @@ The Void Linux layer of [dotgibson](https://github.com/dotgibson): the same zsh,
 prompt and shortcuts as every other machine, installed from Void's own packages.
 
 > **Community-maintained.** It gets every shared update and is tested on each change, but it is
-> not used daily by the author. Terminal only for now; there is no desktop setup yet.
+> not used daily by the author. The desktop is optional: see [Desktop](#desktop).
 
 For the standard (glibc) edition of Void, on 64-bit Intel/AMD and ARM. The musl edition is not
 supported, and the installer says so and stops: several of the tools have no musl build.
@@ -40,6 +40,23 @@ It updates the system, installs the packages, links the configuration, turns on 
 zsh your login shell. Open a new terminal, then run `core-doctor` to check it. It is safe to run
 again. `--dry-run` shows everything it would do and changes nothing; `--links-only` skips the
 packages.
+
+## Desktop
+
+```sh
+./bootstrap.sh --desktop
+sudo passwd "$USER"   # remote desktop needs a password
+```
+
+This also installs the fleet's tiling desktop (i3, the three-island bar, a translucent
+terminal) and turns on xrdp, which Void does not package, so it is built from source in a few
+minutes. Then connect any remote desktop (RDP) client to the machine: the login opens the
+desktop, with Void's logo as the wallpaper. For another picture, write its path in
+`~/.config/dotfiles/desktop-wallpaper`. The keys and settings are in
+[`core/linux-desktop/README.md`](core/linux-desktop/README.md).
+
+After an upgrade to a new version of `xorg-server`, run `./bootstrap.sh --desktop` again: the
+xrdp driver only works with the version it was built for.
 
 ## Updating
 
@@ -66,7 +83,8 @@ on that list.
 ## What is in this layer
 
 - `bootstrap.sh`: installs the packages and links everything
-- `install/packages.txt`: the package list; `install/tool-assets.tsv`: the pinned downloads
+- `install/packages.txt`, `install/desktop-packages.txt`: the package lists;
+  `install/tool-assets.tsv`: the pinned downloads
 - `os/void.zsh`: paths, `xbps` and runit shortcuts, tmux on login ([the list](aliases.md))
 - `os/void.capabilities`: how Core's `up` and `core-doctor` work here
 - `test/`: `make test` runs anywhere; `test/full-install.sh` runs in Void containers
