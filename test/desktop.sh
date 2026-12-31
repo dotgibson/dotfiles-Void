@@ -70,8 +70,12 @@ shot terminal
 user '~/.config/polybar/scripts/power-menu.sh lock' >/dev/null 2>&1 &
 if wait_for 15 running i3lock; then
   sleep 2
+  echo "DIAG pam:"; cat /etc/pam.d/i3lock; ls -l /usr/bin/unix_chkpwd; ps -eww -o user,pid,ppid,args | grep '[i]3lock'
+  user "printf '$password\\0' | /usr/bin/unix_chkpwd tester nullok; echo DIAG chkpwd=\$?"
+  user "setxkbmap -query; xset q | head -8" 2>&1
+  (sleep 2; import -display :10 -window root "$shots/typing.png"; echo "DIAG import $?") &
   user "xdotool type --delay 80 $password; xdotool key Return"
-  if wait_for 15 no_locker; then ok "the lock opens with the password"; else bad "the lock does not open with the password"; fi
+  if wait_for 15 no_locker; then ok "the lock opens with the password"; else bad "the lock does not open with the password"; shot lock; fi
 else
   bad "the lock item starts no locker"
 fi

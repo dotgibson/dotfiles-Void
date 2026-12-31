@@ -19,7 +19,7 @@ useradd -m -G wheel -s /bin/bash tester
 # A copy the user owns, as a clone would be.
 cp -R "$(pwd)" /home/tester/dotfiles-Void
 chown -R tester /home/tester/dotfiles-Void
-su -l tester -c 'cd ~/dotfiles-Void && bash test/full-install-user.sh'
+su -l tester -c 'cd ~/dotfiles-Void && ./bootstrap.sh'
 shell="$(getent passwd tester | cut -d: -f7)"
 case "$shell" in
 */zsh) echo "zsh is the login shell" ;;
