@@ -29,3 +29,6 @@ This covers the Void layer only. The version of Core it carries is in
 - **The prompt's ❖ and ✘, and the ✨ in Core's update line, no longer show as empty boxes** on
   the desktop. The terminal font lacks them, so two fallback fonts are installed too. Run
   `./bootstrap.sh --desktop` again to get them.
+- **Typed letters no longer double inside tmux** (`p` showed as `ppwd`). Void does not install
+  the description of tmux's terminal, so zsh could not move the cursor back to draw its
+  suggestion. `ncurses-term` is now in the package list; run `./bootstrap.sh` again to get it.

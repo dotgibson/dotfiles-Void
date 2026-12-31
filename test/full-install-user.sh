@@ -63,6 +63,9 @@ done
 section "tmux"
 check "tmux starts with the configuration" tmux new-session -d -s t
 tmux show-messages | tail -n 5
+# Without this description zsh cannot move the cursor back, and typed letters double.
+pane_term="$(tmux display-message -p '#{default-terminal}')"
+check "the terminal tmux sets ($pane_term) is known here" infocmp "$pane_term"
 check "status bar script" bash core/tmux/scripts/tmux-netinfo.sh
 tmux kill-server
 
