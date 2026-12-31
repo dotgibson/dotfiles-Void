@@ -27,8 +27,9 @@ jobs:
     timeout-minutes: 60
     container:
       image: ghcr.io/void-linux/void-glibc-full:latest@sha256:7e81d4d41eb8c5e98faf52cc600f4ccebb51681562898809d8ced34ec572fd5d
-      # elogind, for the desktop's sign-in, mounts a cgroup tree of its own.
-      options: --privileged --cgroupns=host
+      # --init cleans up processes that have ended, as a booted system does. The rest is for
+      # elogind, the desktop's sign-in, which mounts a cgroup tree of its own.
+      options: --init --privileged --cgroupns=host
     strategy:
       fail-fast: false
       matrix:

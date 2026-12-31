@@ -67,13 +67,14 @@ sleep 8
 shot terminal
 
 # Locking must also unlock: a wrong set-up here locks people out of their own session.
-user '~/.config/polybar/scripts/power-menu.sh lock' >/dev/null 2>&1 &
+# From inside the session, as the bar does it: elogind only locks for a process of its session.
+user 'i3-msg exec "~/.config/polybar/scripts/power-menu.sh lock"' >/dev/null
+for p in $(pgrep -u tester 'i3$|zsh|tmux|alacritty|starship'); do echo "DIAG $(tr '\0' ' ' </proc/$p/cmdline) :: $(tr '\0' '\n' </proc/$p/environ | grep -E '^(LANG|LC_|TERM)' | tr '\n' ' ')"; done
+ls -l /etc/locale.conf /etc/profile.d; cat /etc/locale.conf; locale -a
+user 'tmux capture-pane -p -t desktop' | head -5 | od -c | head -20
+user 'tmux kill-session -t desktop; sleep 1; i3-msg exec ~/.config/i3/term'; sleep 8; shot terminal2
 if wait_for 15 running i3lock; then
   sleep 2
-  echo "DIAG pam:"; cat /etc/pam.d/i3lock; ls -l /usr/bin/unix_chkpwd; ps -eww -o user,pid,ppid,args | grep '[i]3lock'
-  user "printf '$password\\0' | /usr/bin/unix_chkpwd tester nullok; echo DIAG chkpwd=\$?"
-  user "setxkbmap -query; xset q | head -8" 2>&1
-  (sleep 2; import -display :10 -window root "$shots/typing.png"; echo "DIAG import $?") &
   user "xdotool type --delay 80 $password; xdotool key Return"
   if wait_for 15 no_locker; then ok "the lock opens with the password"; else bad "the lock does not open with the password"; shot lock; fi
 else
