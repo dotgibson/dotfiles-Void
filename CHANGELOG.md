@@ -23,3 +23,9 @@ This covers the Void layer only. The version of Core it carries is in
 
 - Running `./bootstrap.sh` again installs only what is missing, so `xbps` no longer prints an
   error for every package that is already there.
+
+### Fixed
+
+- **The prompt's ❖ and ✘, and the ✨ in Core's update line, no longer show as empty boxes** on
+  the desktop. The terminal font lacks them, so two fallback fonts are installed too. Run
+  `./bootstrap.sh --desktop` again to get them.
