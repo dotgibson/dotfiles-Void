@@ -55,9 +55,9 @@ on that list.
 
 ## What is different on Void
 
-- `viddy`, `jnv`, `sesh` and 1Password's `op` are not packaged, and the packaged `tree-sitter`
-  is too old for Neovim's parsers. `shellcheck` is not built for ARM. They are pinned downloads, checked against a SHA-256, in
-  `~/.local/bin`.
+- `viddy`, `jnv`, `sesh` and 1Password's `op` are not packaged, the packaged `tree-sitter` is
+  too old for Neovim's parsers, and `shellcheck` is not built for ARM. All six are pinned
+  downloads, checked against a SHA-256, in `~/.local/bin`.
 - Two package names are traps: `jujutsu` is the version-control tool (`jj` is something else),
   and `yq-go` is the `yq` used here (`yq` is an unrelated Python tool). The installer links it
   as `yq`.
