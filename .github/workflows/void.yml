@@ -27,7 +27,8 @@ jobs:
     timeout-minutes: 60
     container:
       image: ghcr.io/void-linux/void-glibc-full:latest@sha256:7e81d4d41eb8c5e98faf52cc600f4ccebb51681562898809d8ced34ec572fd5d
-      options: --privileged # elogind, for the desktop's sign-in, mounts its own cgroup
+      # elogind, for the desktop's sign-in, mounts a cgroup tree of its own.
+      options: --privileged --cgroupns=host
     strategy:
       fail-fast: false
       matrix:

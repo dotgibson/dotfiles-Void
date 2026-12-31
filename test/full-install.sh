@@ -32,7 +32,10 @@ if su -l tester -c 'cd ~/dotfiles-Void && ./bootstrap.sh --help' | grep -q -- '^
   # of a boot, without the console logins and device events a container does not have.
   rm -f /etc/runit/runsvdir/default/agetty-* /etc/runit/runsvdir/default/udevd
   /etc/runit/2 >/tmp/runit.log 2>&1 &
-  su -l tester -c 'cd ~/dotfiles-Void && test/check-packages.sh install/desktop-packages.txt && ./bootstrap.sh --desktop && ./bootstrap.sh --desktop'
+  su -l tester -c 'cd ~/dotfiles-Void && test/check-packages.sh install/desktop-packages.txt && ./bootstrap.sh --desktop && ./bootstrap.sh --desktop' || {
+    echo '--- the services said:'; cat /tmp/runit.log
+    exit 1
+  }
   sh test/desktop.sh "$(pwd)/desktop-pictures"
 else
   echo "no desktop yet: this Core does not have runit's part"
