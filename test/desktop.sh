@@ -59,9 +59,16 @@ case "$can" in *yes* | *challenge*) ok "elogind lets the user shut down, or asks
 user 'cd ~/.config/polybar/scripts; for m in cpu memory disk battery; do ./load.sh $m; done; ./net.sh; sleep 2; ./load.sh cpu; ./net.sh' | tee /tmp/bar.txt
 if [ "$(grep -c '%{F#.*[0-9]' /tmp/bar.txt)" -ge 4 ] && grep -q '↓.*↑' /tmp/bar.txt; then ok "the bar's readouts"; else bad "the bar's readouts"; fi
 
+# Symbols Core prints that the Nerd Font lacks: without a fallback font they are empty boxes.
+for c in 2756 2718 2728; do
+  if [ -n "$(user "fc-list ':charset=$c' family")" ]; then ok "a font has U+$c"; else bad "no font has U+$c"; fi
+done
+
 user 'i3-msg exec ~/.config/i3/term' >/dev/null
 if wait_for 30 running alacritty; then ok "the terminal opens"; else bad "the terminal does not open"; fi
 sleep 8
+user "tmux send-keys -t desktop 'printf \"\\342\\235\\226 \\342\\234\\230 \\342\\234\\250\\\\n\"' Enter" # draws them, for the picture
+sleep 2
 shot terminal
 if user 'tmux -u capture-pane -p -t desktop' | grep -q '??'; then bad "the prompt's symbols show as question marks"; else ok "the prompt draws its symbols"; fi
 

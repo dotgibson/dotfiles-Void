@@ -18,6 +18,8 @@ feh                 # sets the wallpaper
 void-artwork        # the wallpaper: Void's logo
 librsvg-utils       # rsvg-convert: draws the logo at the screen's size
 fontconfig          # fc-list, fc-cache: the bar registers its own cap font
+dejavu-fonts-ttf    # fallback for ❖ and ✘ in the prompt: the Nerd Font lacks both
+noto-fonts-emoji    # fallback for the emoji Core prints, like ✨
 xrdb                # DPI setting
 xsetroot            # solid background
 xrandr              # resize
