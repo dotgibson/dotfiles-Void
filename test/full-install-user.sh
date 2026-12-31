@@ -37,7 +37,7 @@ for t in zsh tmux eza bat fd rg zoxide fzf delta btop tldr dust procs sd duf gro
   python3 pip3 crontab xlocate curl wget jq w3m direnv gawk wl-copy xclip; do
   command -v "$t" >/dev/null || bad "missing: $t"
 done
-for t in jj yq jnv viddy sesh op tree-sitter carapace; do check "$t runs" "$t" --version; done
+for t in jj yq jnv viddy sesh op tree-sitter shellcheck carapace; do check "$t runs" "$t" --version; done
 
 section "the shell"
 zsh -lic 'core-doctor' </dev/null 2>&1 | tail -n 60

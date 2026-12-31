@@ -1,8 +1,8 @@
 # install/packages.txt — Void Linux package names for the modern terminal stack.
 # One per line; # comments ok. Read by bootstrap.sh and test/check-packages.sh.
 #
-# Not packaged for Void, so bootstrap.sh downloads pinned copies: viddy and jnv (from Core's
-# list), tree-sitter, sesh and op (from install/tool-assets.tsv).
+# Not here, because bootstrap.sh downloads pinned copies: viddy and jnv (from Core's list),
+# tree-sitter, sesh, op and shellcheck (from install/tool-assets.tsv, which says why).
 
 # ── shell + multiplexer ───────────────────────────────────────
 zsh
@@ -28,7 +28,7 @@ glow           # markdown in the terminal
 gum            # prompts and pickers for scripts
 xh             # HTTP client
 doggo          # DNS client
-yq-go          # yq (the Go one; binary: yq). NOT `yq`, the unrelated Python tool.
+yq-go          # yq (the Go one; bootstrap.sh links it as `yq`). NOT the Python `yq`.
 jujutsu        # jj. NOT the package called `jj`, a different tool.
 difftastic     # difft
 ast-grep       # structural search
@@ -39,7 +39,6 @@ hyperfine      # benchmarking
 watchexec      # run a command when files change
 carapace       # completions
 git-absorb     # fold staged fixes into their commits
-shellcheck
 shfmt          # shell formatter
 
 # ── prompt / history / runtimes / file manager / git ──────────

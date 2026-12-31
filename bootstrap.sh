@@ -111,7 +111,7 @@ _void_packages() {
 # and one already on PATH is left alone. Nothing upgrades them but a new pin.
 _void_downloads() {
   blib_install_tool_assets viddy jnv
-  BLIB_TOOL_ASSETS="$DOTFILES/install/tool-assets.tsv" blib_install_tool_assets tree-sitter sesh op
+  BLIB_TOOL_ASSETS="$DOTFILES/install/tool-assets.tsv" blib_install_tool_assets tree-sitter sesh op shellcheck
 }
 
 # ── cron, for the daily job ───────────────────────────────────────────────────
@@ -180,6 +180,10 @@ bootstrap_provision() {
 bootstrap_wire_post_loader() {
   blib_link "$DOTFILES/zsh/zshenv.zsh" "$HOME/.zshenv"
   blib_link "$DOTFILES/zsh/zprofile.zsh" "$CONFIG/zsh/.zprofile"
+  # Void installs yq-go's command as `yq-go`. Core and every other machine call it `yq`.
+  if [[ -x /usr/bin/yq-go ]]; then
+    blib_link /usr/bin/yq-go "$HOME/.local/bin/yq"
+  fi
 }
 
 # shellcheck disable=SC2329
