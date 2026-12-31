@@ -1,0 +1,5 @@
+# LF everywhere: a CRLF checkout breaks shebangs. core/ has its own copy of this rule.
+* text=auto eol=lf
+*.png  binary
+*.jpg  binary
+*.gif  binary

@@ -127,11 +127,8 @@ check: lint ## lint + a hermetic links run against a throwaway HOME (test/check-
 dry-run: ## Preview every link bootstrap would create; change nothing
 	@./bootstrap.sh --dry-run
 
-# A verb that does not apply is STUBBED, not absent, so `make packages-check` resolves in
-# every repo (dotfiles-core's VENDORING.md). Replace this the day install/packages.txt exists —
-# dotfiles-Debian/test/check-packages.sh is the model for a real resolver.
-packages-check: ## Resolve every package name (stub until this repo has a package list)
-	@echo "packages-check: not applicable to this repo (no OS package list yet)"
+packages-check: ## Resolve every name in install/packages.txt (needs Void; elsewhere only the duplicate check runs)
+	@./test/check-packages.sh
 
 core-verify: ## Verify the vendored core/ is pristine vs core.lock (needs CORE_REPO)
 	@[ -x "$(CORE_REPO)/scripts/core-integrity.sh" ] || { echo "need a dotfiles-core checkout at CORE_REPO=$(CORE_REPO)"; exit 1; }
@@ -139,3 +136,4 @@ core-verify: ## Verify the vendored core/ is pristine vs core.lock (needs CORE_R
 
 test: ## Run this repo's own suite (test/)
 	@./test/check-links.sh
+	@./test/check-packages.sh

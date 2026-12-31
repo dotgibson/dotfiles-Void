@@ -1,0 +1,19 @@
+# install/tool-assets.tsv — pinned release downloads for tools Void does not package, or
+# packages too old. bootstrap.sh hands this file to Core's blib_install_tool_assets, so the
+# columns are those of core/lib/tool-assets.tsv (TAB-separated), and a download whose SHA-256
+# differs is refused.
+#
+# To bump: change the version on both rows, then the hashes.
+#   tree-sitter  Void has 0.25; building Neovim's parsers needs 0.26.1. Hash the two files.
+#   sesh         the release's checksums file lists both
+#   op           the same pins as dotfiles-Arch/install/tool-assets.tsv, which says how to check
+#   shellcheck   Void builds it for x86_64 only. Hash the two files.
+# name	version	arch	libc	bins	sha256	url
+tree-sitter	0.26.13	x86_64	gnu	tree-sitter	1b781c0dc1dfefea44b5db2ec2a58440fe9d006856c3f5b3fd9a17119d1138a2	https://github.com/tree-sitter/tree-sitter/releases/download/v{V}/tree-sitter-cli-linux-x64.zip
+tree-sitter	0.26.13	aarch64	gnu	tree-sitter	72c6d6c669c70491f93db290b285d9e85fd68ead9e324cc55ace35a1be66c3bd	https://github.com/tree-sitter/tree-sitter/releases/download/v{V}/tree-sitter-cli-linux-arm64.zip
+sesh	2.40.0	x86_64	any	sesh	535c9060ade70b37d707b51e3d399142b7a468a745e3a8c435e5beddf916ee98	https://github.com/joshmedeski/sesh/releases/download/v{V}/sesh_Linux_x86_64.tar.gz
+sesh	2.40.0	aarch64	any	sesh	d1f6b6ce4b2e2a6a0fdda3ed667e99f5c33b1be2a134a1cb016a42ea4da61bb2	https://github.com/joshmedeski/sesh/releases/download/v{V}/sesh_Linux_arm64.tar.gz
+op	2.44.0	x86_64	any	op	1a4ee124f17d306bb280916be7cb51b0ff897944f776f2110d2d19b05b54824c	https://cache.agilebits.com/dist/1P/op2/pkg/v{V}/op_linux_amd64_v{V}.zip
+op	2.44.0	aarch64	any	op	8f16080e2a947bdc41b50c1169eb02c1b8a2aacda5a326ffbc67cc3833182c4a	https://cache.agilebits.com/dist/1P/op2/pkg/v{V}/op_linux_arm64_v{V}.zip
+shellcheck	0.12.0	x86_64	any	shellcheck	11b3672390576d2dc9d7172d52d51a90f917100b07e0f840a1a96bcc6bc9294e	https://github.com/koalaman/shellcheck/releases/download/v{V}/shellcheck-v{V}.linux.x86_64.tar.gz
+shellcheck	0.12.0	aarch64	any	shellcheck	67c620344c90f87fe229844d537bc45499c9e6bb93efeb136d0ccf05b6f51aed	https://github.com/koalaman/shellcheck/releases/download/v{V}/shellcheck-v{V}.linux.aarch64.tar.gz

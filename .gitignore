@@ -1,7 +1,46 @@
-# machine-local / never tracked
-zsh/99-local.zsh
-.config/git/local.gitconfig
-*.zwc
-# Crash dumps. `core.[0-9]*`, NOT `core.*`: this repo tracks core.lock, and bare `core` is
-# the vendored Core DIRECTORY — a blanket rule would hide either one silently.
+# dotfiles-Void/.gitignore
+*.log
+*.bak
+*.pre-dotfiles.*
+.DS_Store
+# Crash dumps. `core.[0-9]*` and NOT `core.*`: this repo tracks core.lock, and Core itself
+# tracks core.manifest and core.version — a blanket rule would hide the next such file the
+# moment someone added one, silently. Bare `core` is deliberately not matched either: that
+# is the vendored Core DIRECTORY. Matches the kernel/glibc `core.<pid>` spelling.
 core.[0-9]*
+.env
+.env.*
+!.env.example
+
+# ── host-local shell overrides ────────────────────────────────────────────────
+# The override lives at $ZDOTDIR/99-local.zsh, outside the repo.
+zsh/99-local.zsh
+
+# ── private SSH material: nothing here is tracked ─────────────────────────────
+ssh/*
+
+# ── credentials / key material (defence in depth) ─────────────────────────────
+# ssh/* above only covers that one directory. These catch key material dropped
+# anywhere in the tree — the case a public repo cannot afford to get wrong.
+*.pem
+*.key
+*.p12
+*.pfx
+*.age
+*.gpg
+*.asc
+id_rsa*
+id_ecdsa*
+id_ed25519*
+.netrc
+.npmrc
+
+# ── direnv ────────────────────────────────────────────────────────────────────
+# install/packages.txt installs direnv and Core hooks it into every shell,
+# so an .envrc here would be LOADED — and .envrc is a common home for exported
+# tokens. Ignore the file and its cache.
+.envrc
+.direnv/
+
+# ── tooling state ─────────────────────────────────────────────────────────────
+.claude/settings.local.json
